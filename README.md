@@ -9,7 +9,7 @@ Laboratório prático de **Gerenciamento de Redes de Computadores**: implantaç�
 
 > Todo o laboratório foi executado em ambiente virtualizado e isolado, com máquinas próprias.
 
-📄 **Relatório completo em PDF:** [relatorio/Relatorio_Zabbix.pdf](relatorio/Relatorio_Zabbix.pdf)
+📄 **Relatório completo em PDF:** [Relatorio_Zabbix.pdf](Relatorio_Zabbix.pdf)
 
 ---
 
@@ -34,7 +34,7 @@ Laboratório prático de **Gerenciamento de Redes de Computadores**: implantaç�
 
 ## Topologia
 
-![Topologia do laboratório](imagens/00-topologia.png)
+![Topologia do laboratório](00-topologia.png)
 
 | Origem | Destino | Porta | Finalidade |
 |---|---|---|---|
@@ -50,21 +50,21 @@ Laboratório prático de **Gerenciamento de Redes de Computadores**: implantaç�
 
 O appliance do Zabbix e a VM Ubuntu foram importados/criados no VirtualBox e colocados na mesma rede. A conectividade foi validada com `ip a` e `ping`, e o acesso à interface web foi feito pelo navegador do computador hospedeiro.
 
-![VMs no VirtualBox](imagens/01-vms-no-virtualbox.png)
+![VMs no VirtualBox](01-vms-no-virtualbox.png)
 *Figura 1 – Zabbix Appliance 7.0.32 e VM Ubuntu no VirtualBox.*
 
-![IP da VM 1](imagens/02-ip-vm1.png)
+![IP da VM 1](02-ip-vm1.png)
 *Figura 2 – Endereço IP da VM 1 (Zabbix Server): 192.168.5.14.*
 
-![Ping da VM 2 para a VM 1](imagens/03-ping-vm2-para-vm1.png)
+![Ping da VM 2 para a VM 1](03-ping-vm2-para-vm1.png)
 *Figura 3 – Teste de conectividade da VM 2 para a VM 1.*
 
-![Dashboard inicial do Zabbix](imagens/04-zabbix-dashboard-inicial.png)
+![Dashboard inicial do Zabbix](04-zabbix-dashboard-inicial.png)
 *Figura 4 – Interface web do Zabbix acessível a partir do hospedeiro.*
 
 Após o primeiro login com as credenciais padrão, a **senha do usuário Admin foi alterada**, seguindo boas práticas de segurança.
 
-![Alteração da senha do Admin](imagens/05-alteracao-senha-admin.png)
+![Alteração da senha do Admin](05-alteracao-senha-admin.png)
 *Figura 5 – Alteração da senha padrão do usuário Admin.*
 
 ### 2. Preparação do host alvo (VM 2)
@@ -77,10 +77,10 @@ systemctl status nginx
 sudo apt install zabbix-agent -y
 ```
 
-![Instalação do Nginx](imagens/06-instalacao-nginx.png)
+![Instalação do Nginx](06-instalacao-nginx.png)
 *Figura 6 – Instalação do Nginx.*
 
-![Nginx ativo e instalação do agente](imagens/07-status-nginx-e-instalacao-agente.png)
+![Nginx ativo e instalação do agente](07-status-nginx-e-instalacao-agente.png)
 *Figura 7 – Nginx em execução (`active (running)`) e instalação do Zabbix Agent.*
 
 Configuração do agente em `/etc/zabbix/zabbix_agentd.conf`:
@@ -99,17 +99,17 @@ sudo systemctl enable zabbix-agent
 sudo ufw allow 10050/tcp
 ```
 
-![Configuração do agente](imagens/08-configuracao-agente.png)
+![Configuração do agente](08-configuracao-agente.png)
 *Figura 8 – Edição da configuração, reinício do agente e regra de firewall.*
 
 ### 3. Cadastro do host no Zabbix
 
 Em **Data collection > Hosts > Create host**, o host foi cadastrado com o nome `Servidor-Web-Lab` (idêntico ao `Hostname` do agente), template **Linux by Zabbix agent**, grupo `Servidores-Lab` e interface Agent apontando para `192.168.5.13:10050`.
 
-![Cadastro do host](imagens/09-cadastro-host.png)
+![Cadastro do host](09-cadastro-host.png)
 *Figura 9 – Formulário de cadastro do host.*
 
-![Host com ZBX verde](imagens/10-host-zbx-verde.png)
+![Host com ZBX verde](10-host-zbx-verde.png)
 *Figura 10 – Lista de hosts com o status **ZBX em verde**, indicando comunicação bem-sucedida com o agente.*
 
 ### 4. Item e trigger personalizados
@@ -122,17 +122,17 @@ Para monitorar o serviço web, foi criado um item que verifica se a porta 80 res
 | **Trigger** | Nome: `Serviço Web (Nginx) indisponível em {HOST.NAME}` · Severidade: **High** |
 | **Expressão** | `last(/Servidor-Web-Lab/net.tcp.service[http,,80])=0` |
 
-![Item personalizado](imagens/11-item-nginx.png)
+![Item personalizado](11-item-nginx.png)
 *Figura 11 – Item personalizado para verificação da porta 80.*
 
-![Trigger personalizada](imagens/12-trigger-nginx.png)
+![Trigger personalizada](12-trigger-nginx.png)
 *Figura 12 – Trigger de indisponibilidade do Nginx (severidade High).*
 
 ### 5. Dashboard e simulação de falhas
 
 Foi criado o dashboard **Painel de Monitoramento - Lab** com quatro widgets: utilização de CPU, utilização de memória, lista de problemas ativos e disponibilidade do host.
 
-![Dashboard de monitoramento](imagens/13-dashboard-monitoramento.png)
+![Dashboard de monitoramento](13-dashboard-monitoramento.png)
 *Figura 13 – Dashboard sem problemas ativos.*
 
 #### Teste 1 – Indisponibilidade do serviço
@@ -142,10 +142,10 @@ sudo systemctl stop nginx     # a trigger dispara
 sudo systemctl start nginx    # o problema é resolvido automaticamente
 ```
 
-![Alerta ativo](imagens/14-alerta-nginx-ativo.png)
+![Alerta ativo](14-alerta-nginx-ativo.png)
 *Figura 14 – Alerta “Serviço Web (Nginx) indisponível” ativo no painel de problemas.*
 
-![Alerta resolvido](imagens/15-alerta-resolvido.png)
+![Alerta resolvido](15-alerta-resolvido.png)
 *Figura 15 – Após reiniciar o Nginx, o problema aparece como **RESOLVED**.*
 
 #### Teste 2 – Estresse de CPU
@@ -154,10 +154,10 @@ sudo systemctl start nginx    # o problema é resolvido automaticamente
 stress --cpu 2 --timeout 120
 ```
 
-![Comando stress](imagens/16-comando-stress.png)
+![Comando stress](16-comando-stress.png)
 *Figura 16 – Execução do teste de carga na VM 2.*
 
-![Pico de CPU](imagens/17-pico-cpu-stress.png)
+![Pico de CPU](17-pico-cpu-stress.png)
 *Figura 17 – Pico de utilização de CPU registrado no gráfico do Zabbix durante o teste.*
 
 ---
@@ -196,14 +196,15 @@ Roteadores e switches rodam firmwares fechados, onde não dá para instalar o Za
 ```
 zabbix-monitoramento-lab/
 ├── README.md
-├── relatorio/
-│   └── Relatorio_Zabbix.pdf
-└── imagens/
+├── Relatorio_Zabbix.pdf
+└── 00-topologia.png ... 17-pico-cpu-stress.png   (capturas de tela do laboratório)
 ```
 
 ## Autora
 
 **Laura Martins Barbieri**
 Estudante de Segurança da Informação · Fatec São Caetano do Sul
+
+<!-- Adicione aqui o link do seu LinkedIn -->
 
 <!-- Adicione aqui o link do seu LinkedIn -->
