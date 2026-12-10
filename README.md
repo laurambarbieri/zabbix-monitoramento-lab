@@ -203,7 +203,6 @@ zabbix-monitoramento-lab/
 ## Autora
 
 **Laura Martins Barbieri**
-Estudante de Segurança da Informação · Fatec São Caetano do Sul
 
 <!-- Adicione aqui o link do seu LinkedIn -->
 
